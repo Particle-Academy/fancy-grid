@@ -200,13 +200,13 @@ function revealPastPins(cell: HTMLElement | null, leftEdge: number, rightEdge: n
 const PINNED_CELL =
   "z-10 bg-[var(--fancy-grid-surface,#fff)] dark:bg-[var(--fancy-grid-surface,#18181b)] " +
   "shadow-[inset_0_-1px_0_0_#f4f4f5] dark:shadow-[inset_0_-1px_0_0_#27272a] " +
-  "group-hover/fancy-grid-row:bg-zinc-50 dark:group-hover/fancy-grid-row:bg-[#1e1e21]";
+  "group-hover/fancy-grid-row:bg-[color:var(--fancy-p-neutral-50,var(--color-zinc-50))] dark:group-hover/fancy-grid-row:bg-[#1e1e21]";
 const PINNED_HEAD =
   "z-20 bg-[var(--fancy-grid-surface,#fff)] dark:bg-[var(--fancy-grid-surface,#18181b)] " +
   "shadow-[inset_0_-1px_0_0_#e4e4e7] dark:shadow-[inset_0_-1px_0_0_#27272a]";
 /** The seam between stuck and scrolling content, drawn the same way. */
-const SEAM_LEFT = "after:absolute after:inset-y-0 after:right-0 after:w-px after:bg-zinc-300 dark:after:bg-zinc-700";
-const SEAM_RIGHT = "after:absolute after:inset-y-0 after:left-0 after:w-px after:bg-zinc-300 dark:after:bg-zinc-700";
+const SEAM_LEFT = "after:absolute after:inset-y-0 after:right-0 after:w-px after:bg-[color:var(--fancy-p-neutral-300,var(--color-zinc-300))] dark:after:bg-[color:var(--fancy-p-neutral-700,var(--color-zinc-700))]";
+const SEAM_RIGHT = "after:absolute after:inset-y-0 after:left-0 after:w-px after:bg-[color:var(--fancy-p-neutral-300,var(--color-zinc-300))] dark:after:bg-[color:var(--fancy-p-neutral-700,var(--color-zinc-700))]";
 
 /**
  * Warn once when `columns` or `rows` change identity every render.
@@ -1054,9 +1054,9 @@ export function FancyDataGrid<TRow = Record<string, unknown>>({
           data-fancy-grid-review-bar=""
           className="sticky top-0 z-30 caption-top bg-[var(--fancy-grid-surface,#fff)] text-left dark:bg-[var(--fancy-grid-surface,#18181b)]"
         >
-          <div className="sticky left-0 inline-block max-w-full p-2 text-xs text-zinc-800 dark:text-zinc-200">
+          <div className="sticky left-0 inline-block max-w-full p-2 text-xs text-[color:var(--fancy-p-neutral-800,var(--color-zinc-800))] dark:text-[color:var(--fancy-p-neutral-200,var(--color-zinc-200))]">
             {current.pasteRefusal && (
-              <p role="alert" data-fancy-grid-paste-refused={current.pasteRefusal.code} className="text-red-600 dark:text-red-400">
+              <p role="alert" data-fancy-grid-paste-refused={current.pasteRefusal.code} className="text-[color:var(--fancy-error,var(--color-red-600))] dark:text-[color:var(--fancy-error-dark,var(--color-red-400))]">
                 {current.pasteRefusal.error}
               </p>
             )}
@@ -1069,7 +1069,7 @@ export function FancyDataGrid<TRow = Record<string, unknown>>({
                   row{pendingPaste.rowIds.length === 1 ? "" : "s"}. Nothing has changed yet.
                 </span>
                 {pendingPaste.error && (
-                  <span role="alert" data-fancy-grid-paste-error="" className="text-red-600 dark:text-red-400">
+                  <span role="alert" data-fancy-grid-paste-error="" className="text-[color:var(--fancy-error,var(--color-red-600))] dark:text-[color:var(--fancy-error-dark,var(--color-red-400))]">
                     {pendingPaste.error}
                   </span>
                 )}
@@ -1111,7 +1111,7 @@ export function FancyDataGrid<TRow = Record<string, unknown>>({
                 data-fancy-grid-gutter-corner=""
                 rowSpan={shownHeaderGroups.length > 1 ? shownHeaderGroups.length : undefined}
                 style={stickGutter ? { position: "sticky", left: 0 } : undefined}
-                className={["w-10 border-b border-zinc-200 dark:border-zinc-800", stickGutter ? PINNED_HEAD : ""].join(" ")}
+                className={["w-10 border-b border-[color:var(--fancy-border,var(--color-zinc-200))] dark:border-[color:var(--fancy-p-neutral-800,var(--color-zinc-800))]", stickGutter ? PINNED_HEAD : ""].join(" ")}
               />
             )}
             {group.headers.map((header, colIndex) => {
@@ -1145,8 +1145,8 @@ export function FancyDataGrid<TRow = Record<string, unknown>>({
                     {...pin?.attrs}
                     style={pin?.style}
                     className={[
-                      "border-b border-zinc-200 px-3 py-2 text-center font-medium text-zinc-600",
-                      "dark:border-zinc-800 dark:text-zinc-400",
+                      "border-b border-[color:var(--fancy-border,var(--color-zinc-200))] px-3 py-2 text-center font-medium text-[color:var(--fancy-text-subtle,var(--color-zinc-600))]",
+                      "dark:border-[color:var(--fancy-p-neutral-800,var(--color-zinc-800))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-zinc-400))]",
                       pin ? PINNED_HEAD : "",
                       pin?.seam ?? "",
                     ].join(" ")}
@@ -1171,8 +1171,8 @@ export function FancyDataGrid<TRow = Record<string, unknown>>({
                   scope="col"
                   style={{ ...(col?.width ? { width: col.width, minWidth: col.width } : null), ...pin?.style }}
                   className={[
-                    "border-b border-zinc-200 px-3 py-2 font-medium text-zinc-600",
-                    "dark:border-zinc-800 dark:text-zinc-400",
+                    "border-b border-[color:var(--fancy-border,var(--color-zinc-200))] px-3 py-2 font-medium text-[color:var(--fancy-text-subtle,var(--color-zinc-600))]",
+                    "dark:border-[color:var(--fancy-p-neutral-800,var(--color-zinc-800))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-zinc-400))]",
                     ALIGN[col?.align ?? "start"],
                     sortable ? "cursor-pointer select-none" : "",
                     pin ? PINNED_HEAD : "",
@@ -1202,7 +1202,7 @@ export function FancyDataGrid<TRow = Record<string, unknown>>({
 
         {visible.length === 0 && (
           <tr data-fancy-grid-empty="">
-            <td colSpan={columnSpan} className="px-3 py-6 text-center text-zinc-500 dark:text-zinc-400">
+            <td colSpan={columnSpan} className="px-3 py-6 text-center text-[color:var(--fancy-text-muted,var(--color-zinc-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-zinc-400))]">
               {emptyMessage}
             </td>
           </tr>
@@ -1215,16 +1215,16 @@ export function FancyDataGrid<TRow = Record<string, unknown>>({
             data-fancy-grid-selected={row.getIsSelected() || undefined}
             ref={virtual?.measureElement}
             data-index={virtual ? position : undefined}
-            className="group/fancy-grid-row border-b border-zinc-100 last:border-0 hover:bg-zinc-50 dark:border-zinc-800/60 dark:hover:bg-zinc-800/40"
+            className="group/fancy-grid-row border-b border-[color:var(--fancy-p-neutral-100,var(--color-zinc-100))] last:border-0 hover:bg-[color:var(--fancy-surface-hover,var(--color-zinc-50))] dark:border-[color:var(--fancy-p-neutral-800,var(--color-zinc-800))]/60 dark:hover:bg-[color:var(--fancy-p-neutral-800,var(--color-zinc-800))]/40"
           >
             {rowNumbers && (
               <td
                 data-fancy-grid-gutter={row.index + 1}
                 style={stickGutter ? { position: "sticky", left: 0 } : undefined}
                 className={[
-                  "w-10 select-none border-r border-zinc-200 bg-zinc-50 px-2 py-2 text-right font-mono text-[11px] text-zinc-400 dark:border-zinc-800 dark:bg-zinc-900/40",
+                  "w-10 select-none border-r border-[color:var(--fancy-border,var(--color-zinc-200))] bg-[color:var(--fancy-p-neutral-50,var(--color-zinc-50))] px-2 py-2 text-right font-mono text-[11px] text-[color:var(--fancy-text-faint,var(--color-zinc-400))] dark:border-[color:var(--fancy-p-neutral-800,var(--color-zinc-800))] dark:bg-[color:var(--fancy-p-neutral-900,var(--color-zinc-900))]/40",
                   // Opaque when stuck, or the scrolling cells show through it.
-                  stickGutter ? "z-10 dark:bg-zinc-900" : "",
+                  stickGutter ? "z-10 dark:bg-[color:var(--fancy-surface-dark,var(--color-zinc-900))]" : "",
                 ].join(" ")}
               >
                 {row.index + 1}
@@ -1260,15 +1260,15 @@ export function FancyDataGrid<TRow = Record<string, unknown>>({
                   {...pin?.attrs}
                   style={pin?.style}
                   className={[
-                    "px-3 py-2 text-zinc-800 dark:text-zinc-200",
+                    "px-3 py-2 text-[color:var(--fancy-p-neutral-800,var(--color-zinc-800))] dark:text-[color:var(--fancy-p-neutral-200,var(--color-zinc-200))]",
                     ALIGN[col?.align ?? "start"],
                     interactive ? "outline-none" : "",
-                    isActive && !Control ? "outline-2 -outline-offset-2 outline-blue-500" : "",
+                    isActive && !Control ? "outline-2 -outline-offset-2 outline-[color:var(--fancy-p-info-500,var(--color-blue-500))]" : "",
                     Control ? "!p-1" : "",
                     pin ? PINNED_CELL : "",
                     pin?.seam ?? "",
-                    stagedKind === "change" ? "!bg-amber-100 dark:!bg-amber-950" : "",
-                    stagedKind === "invalid" ? "!bg-red-100 dark:!bg-red-950" : "",
+                    stagedKind === "change" ? "!bg-[color:var(--fancy-p-warning-100,var(--color-amber-100))] dark:!bg-[color:var(--fancy-p-warning-950,var(--color-amber-950))]" : "",
+                    stagedKind === "invalid" ? "!bg-[color:var(--fancy-p-danger-100,var(--color-red-100))] dark:!bg-[color:var(--fancy-p-danger-950,var(--color-red-950))]" : "",
                   ]
                     .filter(Boolean)
                     .join(" ")}
@@ -1282,7 +1282,7 @@ export function FancyDataGrid<TRow = Record<string, unknown>>({
                         {staged.error ? staged.raw : staged.value === null ? "" : String(staged.value)}
                       </span>
                       {staged.error && (
-                        <span data-fancy-grid-staged-error="" className="block text-xs font-normal text-red-700 dark:text-red-400">
+                        <span data-fancy-grid-staged-error="" className="block text-xs font-normal text-[color:var(--fancy-p-danger-700,var(--color-red-700))] dark:text-[color:var(--fancy-error-dark,var(--color-red-400))]">
                           {staged.error}
                         </span>
                       )}
@@ -1306,7 +1306,7 @@ export function FancyDataGrid<TRow = Record<string, unknown>>({
                         <p
                           role="alert"
                           data-fancy-grid-edit-error=""
-                          className="mt-1 px-1 text-xs font-normal text-red-600 dark:text-red-400"
+                          className="mt-1 px-1 text-xs font-normal text-[color:var(--fancy-error,var(--color-red-600))] dark:text-[color:var(--fancy-error-dark,var(--color-red-400))]"
                         >
                           {current.editing.error}
                         </p>

@@ -5,7 +5,7 @@ import { Select } from "@particle-academy/react-fancy/select";
 import { parseNumberText } from "./editing";
 import type { FancyGridButtonProps, FancyGridControls, FancyGridEditorProps } from "./types";
 
-const INVALID = "border-red-500 focus:ring-red-500";
+const INVALID = "border-[color:var(--fancy-p-danger-500,var(--color-red-500))] focus:ring-[color:var(--fancy-p-danger-500,var(--color-red-500))]";
 
 function TextCell({ editor, draft, onDraftChange, invalid, disabled, label }: FancyGridEditorProps) {
   return (
