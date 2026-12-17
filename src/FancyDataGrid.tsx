@@ -200,7 +200,7 @@ function revealPastPins(cell: HTMLElement | null, leftEdge: number, rightEdge: n
 const PINNED_CELL =
   "z-10 bg-[var(--fancy-grid-surface,#fff)] dark:bg-[var(--fancy-grid-surface,#18181b)] " +
   "shadow-[inset_0_-1px_0_0_#f4f4f5] dark:shadow-[inset_0_-1px_0_0_#27272a] " +
-  "group-hover/fancy-grid-row:bg-[color:var(--fancy-p-neutral-50,var(--color-zinc-50))] dark:group-hover/fancy-grid-row:bg-[#1e1e21]";
+  "group-hover/fancy-grid-row:bg-[color:var(--fancy-p-neutral-50,var(--color-zinc-50))] dark:group-hover/fancy-grid-row:bg-[color:var(--fancy-surface-dark,#1e1e21)]";
 const PINNED_HEAD =
   "z-20 bg-[var(--fancy-grid-surface,#fff)] dark:bg-[var(--fancy-grid-surface,#18181b)] " +
   "shadow-[inset_0_-1px_0_0_#e4e4e7] dark:shadow-[inset_0_-1px_0_0_#27272a]";
