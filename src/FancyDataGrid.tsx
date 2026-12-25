@@ -1228,7 +1228,7 @@ export function FancyDataGrid<TRow = Record<string, unknown>>({
                 data-fancy-grid-gutter={row.index + 1}
                 style={stickGutter ? { position: "sticky", left: 0 } : undefined}
                 className={[
-                  "w-10 select-none border-r border-[color:var(--fancy-border,var(--color-zinc-200))] px-2 py-2 text-right font-mono text-[11px] text-[color:var(--fancy-text-faint,var(--color-zinc-400))] dark:text-[color:var(--fancy-text-faint-dark,var(--color-zinc-400))] dark:border-[color:var(--fancy-border-dark,var(--color-zinc-800))]",
+                  "w-10 select-none border-r border-[color:var(--fancy-border,var(--color-zinc-200))] px-2 py-2 text-right font-mono text-[11px] text-[color:var(--fancy-text-muted,var(--color-zinc-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-zinc-400))] dark:border-[color:var(--fancy-border-dark,var(--color-zinc-800))]",
                   // Opaque when stuck, or the scrolling cells show through it. One dark
                   // background or the other: two would leave the winner to stylesheet order.
                   stickGutter
