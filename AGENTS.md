@@ -66,8 +66,9 @@ source instead of the npm package: `npx fancy-cli@latest add fancy-grid`.
   still takes writes.
 - **`serverSide` needs `rowCount`.** Without server-side mode the grid sorts
   only the page it holds.
-- **Pinned columns need a scrolling parent** (`overflow: auto`). On a background
-  other than white / `zinc-900`, set `--fancy-grid-surface` to match.
+- **Pinned columns need a scrolling parent** (`overflow: auto`). Pinned cells
+  paint `--fancy-surface` (white / `zinc-900` when unset); on any other background
+  set `--fancy-grid-surface` to match.
 - **A paste never writes directly.** It is staged in `state.pendingPaste` until
   someone confirms; a second paste cannot replace one under review.
 - Sorting ascends on the first click for every column, numeric ones included.

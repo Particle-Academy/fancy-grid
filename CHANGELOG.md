@@ -16,7 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **Colours read the kit-wide `--fancy-*` tokens.** The Tailwind palette classes in this package now read react-fancy's semantic roles (`--fancy-text-muted`, `--fancy-border-dark`, ...) or its `--fancy-p-*` primitives, and fall back to the exact colour they painted before. `--fancy-grid-surface` still wins for pinned cells. **What you have to do:** normally nothing. With no token set, every colour is the one it was. If your app already sets `--fancy-*` tokens for react-fancy, this package now follows them too, so look at it once after upgrading.
+- **Colours read the kit-wide `--fancy-*` tokens.** The Tailwind palette classes in this package now read react-fancy's semantic roles (`--fancy-text-muted`, `--fancy-border-dark`, ...) or its `--fancy-p-*` primitives, and fall back to the exact colour they painted before. Pinned cells and headers paint `--fancy-surface`, their rules `--fancy-border`, and `--fancy-grid-surface` still wins when you set it. **What you have to do:** normally nothing. With no token set, every colour is the one it was. If your app already sets `--fancy-*` tokens for react-fancy, this package now follows them too, so look at it once after upgrading.
 - **CI: the lab-certificate gate verifies against the lab's rotated key list.**
   The lab's first signing key is retired: certificates it already issued still
   verify, and nothing new it signs ever can. Consumers do nothing.
@@ -30,7 +30,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- **A pinned row-number gutter is opaque in dark mode.** It carried a translucent and an opaque background at once and the translucent one won, so cells scrolling sideways showed through the row numbers. This is the one visible change in this release; nothing to do.
+- **A pinned row-number gutter is opaque in dark mode.** It carried a translucent and an opaque background at once and the translucent one won, so cells scrolling sideways showed through the row numbers. With no token set, this is the one visible change in this release; nothing to do.
+- **A pinned cell's hover is the row's hover.** It was a fixed colour, so it could differ from the cells beside it. It is now the same `--fancy-surface-hover` colour, laid over the opaque pinned surface. With nothing set it looks as it did. If you set `--fancy-grid-surface`, the dark hover is now a tint of your surface instead of a fixed grey; nothing to do.
 
 ### Security
 

@@ -191,14 +191,14 @@ describe("column pinning", () => {
     mount(
       <FancyDataGrid gridId="g" columns={FLAT} rows={ROWS} rowNumbers state={{ columnPinning: { left: ["sku"] } }} />,
     );
-    expect(darkBackgrounds()).toEqual(["dark:bg-[color:var(--fancy-surface-dark,var(--color-zinc-900))]"]);
+    expect(darkBackgrounds()).toEqual(["dark:bg-[color:var(--fancy-surface-muted-dark,var(--color-zinc-900))]"]);
   });
 
   it("keeps the translucent dark background on a gutter that is not pinned", () => {
     mount(<FancyDataGrid gridId="g" columns={FLAT} rows={ROWS} rowNumbers />);
     const gutter = document.querySelector("[data-fancy-grid-gutter]") as HTMLElement;
     expect(gutter.className.split(" ").filter((c) => c.startsWith("dark:bg-"))).toEqual([
-      "dark:bg-[color:var(--fancy-p-neutral-900,var(--color-zinc-900))]/40",
+      "dark:bg-[color:var(--fancy-surface-muted-dark,var(--color-zinc-900))]/40",
     ]);
   });
 

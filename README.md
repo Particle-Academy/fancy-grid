@@ -122,8 +122,9 @@ and one scrolling.
 
 **Pinned columns need a scrolling parent** (`overflow: auto`), and they work under
 virtualization. Offsets come from the width the browser laid out, so a column with
-no declared `width` is fine. Pinned cells paint an opaque surface, white or
-`zinc-900` by default. On any other background, set the surface to match:
+no declared `width` is fine. Pinned cells paint an opaque surface: the kit's
+`--fancy-surface` token, or white / `zinc-900` when it is not set. When the grid
+sits on another background, set the surface to match:
 
 ```css
 .my-card { --fancy-grid-surface: #fafaf9; }
