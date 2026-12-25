@@ -180,6 +180,28 @@ describe("column pinning", () => {
     expect(cell("a", "sku").style.left).toBe("40px");
   });
 
+  it("paints a pinned gutter with an opaque dark background only", () => {
+    // Two `dark:bg-*` classes on one element leave the winner to stylesheet order,
+    // and the translucent one used to win: scrolling cells showed through.
+    const darkBackgrounds = () =>
+      (document.querySelector("[data-fancy-grid-gutter]") as HTMLElement).className
+        .split(" ")
+        .filter((c) => c.startsWith("dark:bg-"));
+
+    mount(
+      <FancyDataGrid gridId="g" columns={FLAT} rows={ROWS} rowNumbers state={{ columnPinning: { left: ["sku"] } }} />,
+    );
+    expect(darkBackgrounds()).toEqual(["dark:bg-[color:var(--fancy-surface-dark,var(--color-zinc-900))]"]);
+  });
+
+  it("keeps the translucent dark background on a gutter that is not pinned", () => {
+    mount(<FancyDataGrid gridId="g" columns={FLAT} rows={ROWS} rowNumbers />);
+    const gutter = document.querySelector("[data-fancy-grid-gutter]") as HTMLElement;
+    expect(gutter.className.split(" ").filter((c) => c.startsWith("dark:bg-"))).toEqual([
+      "dark:bg-[color:var(--fancy-p-neutral-900,var(--color-zinc-900))]/40",
+    ]);
+  });
+
   it("uses the width the browser actually laid out, not the declared one", () => {
     // A table stretches and shrinks columns to fit, and a column with no `width`
     // has nothing declared at all. An offset computed from the declaration would
