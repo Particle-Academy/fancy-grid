@@ -12,6 +12,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- CI builds before testing so the entry-isolation assertions inspect the real
+  bundles on fresh checkouts. No consumer action is needed.
+
 ## [0.5.0] - 2026-12-25
 
 ### Changed
